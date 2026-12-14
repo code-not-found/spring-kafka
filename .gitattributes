@@ -1,4 +1,5 @@
 # Maven wrapper scripts must keep their native line endings on every platform
 mvnw text eol=lf
-*.cmd text eol=crlf
+# stored as-is (CRLF), exactly as the Maven wrapper and Dependabot write them
+*.cmd -text
 *.sh text eol=lf
