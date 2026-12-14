@@ -42,7 +42,17 @@ jobs:
           cache: maven
 
       - name: Download Maven (wrapper, with retries)
-        run: ./mvnw -B -v || (sleep 15 && ./mvnw -B -v) || (sleep 45 && ./mvnw -B -v)
+        # The wrapper's download of Maven fails now and then on the runners (cause still unknown).
+        # setup-java caches the download, but only after a successful job, so this mostly hits the
+        # first run after a wrapper version change. Verbose output shows the actual error.
+        env:
+          MVNW_VERBOSE: 'true'
+        run: |
+          for delay in 0 30 60 120; do
+            sleep "$delay"
+            ./mvnw -B -v && exit 0
+          done
+          exit 1
 
       - name: Build and test (with JaCoCo coverage)
         run: >
@@ -59,4 +69,4 @@ jobs:
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.organization=code-not-found
           -Dsonar.projectKey=code-not-found_spring-kafka
-          -Dsonar.coverage.exclusions=**/*Application.java
+          -Dsonar.coverage.exclusions=**/*Application.java,.github/**

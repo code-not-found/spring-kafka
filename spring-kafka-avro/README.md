@@ -96,6 +96,21 @@ We base the below example on the [Spring Kafka Hello World example](../spring-ka
     </plugins>
   </build>
 
+  <profiles>
+    <profile>
+      <!-- hides JVM warnings in the test output that are not caused by our code: the Mockito agent
+        being loaded dynamically (and the class data sharing warning it causes) and Kafka's use of
+        sun.misc.Unsafe (options exist as of Java 24) -->
+      <id>quiet-tests</id>
+      <activation>
+        <jdk>[24,)</jdk>
+      </activation>
+      <properties>
+        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading --sun-misc-unsafe-memory-access=allow</argLine>
+      </properties>
+    </profile>
+  </profiles>
+
 </project>
 ```
 
@@ -569,7 +584,7 @@ Maven will download the needed dependencies, generate the `User` class, compile 
 ```
 
 > [!NOTE]
-> You may see a few JVM warnings in the output (for example about Mockito or a Java agent being loaded dynamically). On Windows, a message about failing to close the embedded Kafka cluster can also appear at the end, because Windows will not delete a temporary file that is still locked. None of this affects the test result.
+> On Windows, a message about failing to close the embedded Kafka cluster can appear at the end, because Windows will not delete a temporary file that is still locked. It does not affect the test result.
 
 This concludes the example on how to write an Avro serializer and deserializer for Apache Kafka with Spring Kafka. A next step is to [use Spring Integration with Spring Kafka](../spring-kafka-spring-integration-helloworld/README.md).
 

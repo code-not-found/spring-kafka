@@ -74,6 +74,21 @@ We base the below example on the [Spring Kafka Hello World example](../spring-ka
     </plugins>
   </build>
 
+  <profiles>
+    <profile>
+      <!-- hides JVM warnings in the test output that are not caused by our code: the Mockito agent
+        being loaded dynamically (and the class data sharing warning it causes) and Kafka's use of
+        sun.misc.Unsafe (options exist as of Java 24) -->
+      <id>quiet-tests</id>
+      <activation>
+        <jdk>[24,)</jdk>
+      </activation>
+      <properties>
+        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading --sun-misc-unsafe-memory-access=allow</argLine>
+      </properties>
+    </profile>
+  </profiles>
+
 </project>
 ```
 
@@ -92,6 +107,7 @@ public record Car(String make, String manufacturer, String id) {
 
 To use the `JacksonJsonSerializer`, we set the producer's `value-serializer` property to that class. We keep the `StringSerializer` for the key. Spring Boot creates the `ProducerFactory` and `KafkaTemplate` from these properties, so there is no configuration class to write. All of this goes in the `application.yml` file under `src/main/resources`, which we will complete in the next section.
 
+<!-- readme-check: skip -->
 ```yaml
 spring:
   kafka:
@@ -286,7 +302,7 @@ Maven will download the needed dependencies, compile the code and run the test c
 ```
 
 > [!NOTE]
-> You may see a few JVM warnings in the output (for example about Mockito or a Java agent being loaded dynamically). On Windows, a message about failing to close the embedded Kafka cluster can also appear at the end, because Windows will not delete a temporary file that is still locked. None of this affects the test result.
+> On Windows, a message about failing to close the embedded Kafka cluster can appear at the end, because Windows will not delete a temporary file that is still locked. It does not affect the test result.
 
 This concludes the example on how to use the Spring Kafka `JacksonJsonSerializer` and `JacksonJsonDeserializer` in combination with Apache Kafka. A next step is to [consume different message types from multiple topics](../spring-kafka-multiple-topics/README.md).
 

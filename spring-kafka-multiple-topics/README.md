@@ -299,7 +299,7 @@ The result is a successful build during which the two messages are sent and rece
 ```
 
 > [!NOTE]
-> You may see a few JVM warnings in the output (for example about Mockito or a Java agent being loaded dynamically). On Windows, a message about failing to close the embedded Kafka cluster can also appear at the end, because Windows will not delete a temporary file that is still locked. None of this affects the test result.
+> On Windows, a message about failing to close the embedded Kafka cluster can appear at the end, because Windows will not delete a temporary file that is still locked. It does not affect the test result.
 
 This concludes the example on how to consume different message types from multiple Kafka topics with Spring Kafka. Next, learn how to [receive messages in batches](../spring-kafka-batch-listener/README.md).
 

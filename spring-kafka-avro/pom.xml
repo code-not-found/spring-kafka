@@ -68,4 +68,19 @@
     </plugins>
   </build>
 
+  <profiles>
+    <profile>
+      <!-- hides JVM warnings in the test output that are not caused by our code: the Mockito agent
+        being loaded dynamically (and the class data sharing warning it causes) and Kafka's use of
+        sun.misc.Unsafe (options exist as of Java 24) -->
+      <id>quiet-tests</id>
+      <activation>
+        <jdk>[24,)</jdk>
+      </activation>
+      <properties>
+        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading --sun-misc-unsafe-memory-access=allow</argLine>
+      </properties>
+    </profile>
+  </profiles>
+
 </project>

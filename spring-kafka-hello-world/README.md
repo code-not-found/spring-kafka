@@ -123,8 +123,25 @@ In the plugins section, you'll find the [Spring Boot Maven Plugin](https://docs.
     </plugins>
   </build>
 
+  <profiles>
+    <profile>
+      <!-- hides JVM warnings in the test output that are not caused by our code: the Mockito agent
+        being loaded dynamically (and the class data sharing warning it causes) and Kafka's use of
+        sun.misc.Unsafe (options exist as of Java 24) -->
+      <id>quiet-tests</id>
+      <activation>
+        <jdk>[24,)</jdk>
+      </activation>
+      <properties>
+        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading --sun-misc-unsafe-memory-access=allow</argLine>
+      </properties>
+    </profile>
+  </profiles>
+
 </project>
 ```
+
+The `quiet-tests` profile at the bottom is not needed for Spring Kafka. On Java 24 and newer it passes a few JVM options to the tests, which hide warnings that are not caused by our code: Mockito's agent being loaded dynamically and Kafka's use of `sun.misc.Unsafe`. The profile only activates on Java 24 and newer, as older versions don't know these options. All examples in this repository contain it.
 
 ## Spring Boot Setup
 
@@ -331,7 +348,7 @@ The result is a successful build during which a Hello World message is sent and 
 ```
 
 > [!NOTE]
-> You may see a few JVM warnings in the output, for example about Mockito or a Java agent being loaded dynamically. They come from the test libraries running on a recent JDK and do not affect the result.
+> On Windows, a message about failing to close the embedded Kafka cluster can appear at the end, because Windows will not delete a temporary file that is still locked. It does not affect the test result.
 
 In this getting started tutorial you learned how to create a Spring Kafka template and Spring Kafka listener to send and receive messages, and how to test them with an embedded Kafka broker.
 
