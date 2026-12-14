@@ -24,36 +24,36 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 ### Basics
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring Kafka Hello World Example](spring-kafka-hello-world/README.md) | Send and receive a message with `KafkaTemplate` and `@KafkaListener`, using Spring Boot auto-configuration | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring Kafka Hello World Example](spring-kafka-hello-world/README.md) | Send and receive a message with `KafkaTemplate` and `@KafkaListener`, using Spring Boot auto-configuration |
 
 ### Testing
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring Kafka Embedded Unit Test Example](spring-kafka-unit-test-classrule/README.md) | Test a producer and a consumer against an embedded Kafka broker | Up to date |
-| [Spring Kafka Single Embedded Broker for Multiple Tests](spring-kafka-test-single-embedded/README.md) | Share one embedded broker between all your test classes | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring Kafka Embedded Unit Test Example](spring-kafka-unit-test-classrule/README.md) | Test a producer and a consumer against an embedded Kafka broker |
+| [Spring Kafka Single Embedded Broker for Multiple Tests](spring-kafka-test-single-embedded/README.md) | Share one embedded broker between all your test classes |
 
 ### Serialization
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring Kafka JSON Serializer Deserializer Example](spring-kafka-json/README.md) | Send and receive Java objects as JSON | Up to date |
-| [Spring Kafka Apache Avro Serializer Deserializer Example](spring-kafka-avro/README.md) | Send and receive Avro messages with a custom serializer and deserializer | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring Kafka JSON Serializer Deserializer Example](spring-kafka-json/README.md) | Send and receive Java objects as JSON |
+| [Spring Kafka Apache Avro Serializer Deserializer Example](spring-kafka-avro/README.md) | Send and receive Avro messages with a custom serializer and deserializer |
 
 ### Listeners
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring Kafka Consume Multiple Topics Example](spring-kafka-multiple-topics/README.md) | Consume different message types from multiple topics | Up to date |
-| [Spring Kafka Batch Listener Example](spring-kafka-batch-listener/README.md) | Receive messages in batches and configure the batch size | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring Kafka Consume Multiple Topics Example](spring-kafka-multiple-topics/README.md) | Consume different message types from multiple topics |
+| [Spring Kafka Batch Listener Example](spring-kafka-batch-listener/README.md) | Receive messages in batches and configure the batch size |
 
 ### Integration
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring Kafka Spring Integration Example](spring-kafka-spring-integration-helloworld/README.md) | Send and receive messages through Spring Integration channels | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring Kafka Spring Integration Example](spring-kafka-spring-integration-helloworld/README.md) | Send and receive messages through Spring Integration channels |
 
 ## Requirements
 
