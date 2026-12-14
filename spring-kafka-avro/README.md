@@ -395,6 +395,8 @@ public class Receiver {
 
 To check that our serializer and deserializer do what we expect, two unit tests compare against the known binary encoding of a `User` with name `John Doe`, favorite color `green` and no favorite number. Avro encodes the name as a length followed by the UTF-8 bytes (`10 4A6F686E20446F65`), the empty union as the index of `null` (`02`) and finally the `green` color as a union index (`00`) plus length and bytes (`0A 677265656E`).
 
+The other test cases cover the edge cases: a `null` value (Kafka uses it for tombstone records) is passed through as `null`, an unknown target type fails when the deserializer is configured, and bytes that are not valid Avro result in a `SerializationException`.
+
 ```java
 package com.codenotfound.kafka.serializer;
 
@@ -418,6 +420,13 @@ class AvroSerializerTest {
           .isEqualTo(HexFormat.of().parseHex("104A6F686E20446F6502000A677265656E"));
     }
   }
+
+  @Test
+  void testSerializeNull() {
+    try (AvroSerializer<User> avroSerializer = new AvroSerializer<>()) {
+      assertThat(avroSerializer.serialize("avro.t", null)).isNull();
+    }
+  }
 }
 ```
 
@@ -425,24 +434,66 @@ class AvroSerializerTest {
 package com.codenotfound.kafka.serializer;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.HexFormat;
+import java.util.Map;
 
+import org.apache.kafka.common.errors.SerializationException;
 import org.junit.jupiter.api.Test;
 
 import example.avro.User;
 
 class AvroDeserializerTest {
 
+  private static final byte[] JOHN_DOE =
+      HexFormat.of().parseHex("104A6F686E20446F6502000A677265656E");
+
+  private final User user = User.newBuilder().setName("John Doe").setFavoriteColor("green")
+      .setFavoriteNumber(null).build();
+
   @Test
   void testDeserialize() {
-    User user = User.newBuilder().setName("John Doe").setFavoriteColor("green")
-        .setFavoriteNumber(null).build();
-
-    byte[] data = HexFormat.of().parseHex("104A6F686E20446F6502000A677265656E");
-
     try (AvroDeserializer<User> avroDeserializer = new AvroDeserializer<>(User.class)) {
-      assertThat(avroDeserializer.deserialize("avro.t", data)).isEqualTo(user);
+      assertThat(avroDeserializer.deserialize("avro.t", JOHN_DOE)).isEqualTo(user);
+    }
+  }
+
+  @Test
+  void testDeserializeWithConfiguredType() {
+    try (AvroDeserializer<User> avroDeserializer = new AvroDeserializer<>()) {
+      avroDeserializer.configure(
+          Map.of(AvroDeserializer.TARGET_TYPE_CONFIG, User.class.getName()), false);
+
+      assertThat(avroDeserializer.deserialize("avro.t", JOHN_DOE)).isEqualTo(user);
+    }
+  }
+
+  @Test
+  void testConfigureWithUnknownType() {
+    try (AvroDeserializer<User> avroDeserializer = new AvroDeserializer<>()) {
+      Map<String, String> configs =
+          Map.of(AvroDeserializer.TARGET_TYPE_CONFIG, "example.avro.Unknown");
+
+      assertThatThrownBy(() -> avroDeserializer.configure(configs, false))
+          .isInstanceOf(IllegalArgumentException.class);
+    }
+  }
+
+  @Test
+  void testDeserializeNull() {
+    try (AvroDeserializer<User> avroDeserializer = new AvroDeserializer<>(User.class)) {
+      assertThat(avroDeserializer.deserialize("avro.t", null)).isNull();
+    }
+  }
+
+  @Test
+  void testDeserializeInvalidData() {
+    try (AvroDeserializer<User> avroDeserializer = new AvroDeserializer<>(User.class)) {
+      byte[] invalidData = {(byte) 0xFF};
+
+      assertThatThrownBy(() -> avroDeserializer.deserialize("avro.t", invalidData))
+          .isInstanceOf(SerializationException.class);
     }
   }
 }
@@ -512,7 +563,7 @@ Maven will download the needed dependencies, generate the `User` class, compile 
 2026-12-14T20:33:24.324+01:00  INFO 20492 --- [           main] com.codenotfound.kafka.producer.Sender   : sending user='{"name": "John Doe", "favorite_number": null, "favorite_color": "green"}'
 2026-12-14T20:33:24.495+01:00  INFO 20492 --- [ntainer#0-0-C-1] c.codenotfound.kafka.consumer.Receiver   : received user='{"name": "John Doe", "favorite_number": null, "favorite_color": "green"}'
 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.763 s -- in com.codenotfound.kafka.SpringKafkaApplicationTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
 [INFO]
 [INFO] BUILD SUCCESS
 ```
