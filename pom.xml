@@ -19,6 +19,7 @@
 
   <modules>
     <module>spring-kafka-hello-world</module>
+    <module>spring-kafka-unit-test-classrule</module>
   </modules>
 
 </project>
