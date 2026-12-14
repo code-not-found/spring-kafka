@@ -33,14 +33,14 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Spring Kafka Embedded Unit Test Example](spring-kafka-unit-test-classrule/README.md) | Test a producer and a consumer against an embedded Kafka broker | Up to date |
-| [Spring Kafka Single Embedded Broker for Multiple Tests](spring-kafka-test-single-embedded/README.md) | Share one embedded broker between all your test classes | Being updated |
+| [Spring Kafka Single Embedded Broker for Multiple Tests](spring-kafka-test-single-embedded/README.md) | Share one embedded broker between all your test classes | Up to date |
 
 ### Serialization
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Spring Kafka JSON Serializer Deserializer Example](spring-kafka-json/README.md) | Send and receive Java objects as JSON | Up to date |
-| [Spring Kafka Apache Avro Serializer Deserializer Example](spring-kafka-avro/README.md) | Send and receive Avro messages with a custom serializer and deserializer | Being updated |
+| [Spring Kafka Apache Avro Serializer Deserializer Example](spring-kafka-avro/README.md) | Send and receive Avro messages with a custom serializer and deserializer | Up to date |
 
 ### Listeners
 

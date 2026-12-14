@@ -24,6 +24,7 @@
     <module>spring-kafka-json</module>
     <module>spring-kafka-multiple-topics</module>
     <module>spring-kafka-batch-listener</module>
+    <module>spring-kafka-avro</module>
   </modules>
 
 </project>
