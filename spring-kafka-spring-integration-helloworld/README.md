@@ -106,7 +106,7 @@ Spring Integration Kafka provides two endpoints that we use in this example:
 We wire them together with the Spring Integration [Java DSL](https://docs.spring.io/spring-integration/reference/dsl.html), which describes an `IntegrationFlow` as a readable chain of steps. The example consists of two flows:
 
 ```mermaid
-flowchart LR
+flowchart TD
     T([test]) -->|send| PC[producingChannel]
     PC --> OA[Kafka outbound<br/>channel adapter]
     OA --> K[(spring-integration.t)]
