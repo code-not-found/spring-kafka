@@ -69,4 +69,4 @@ jobs:
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.organization=code-not-found
           -Dsonar.projectKey=code-not-found_spring-kafka
-          -Dsonar.coverage.exclusions=**/*Application.java
+          -Dsonar.coverage.exclusions=**/*Application.java,.github/**
