@@ -1,46 +1,35 @@
-##Maven##
+# Maven
 target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.next
-release.properties
-
-##Eclipse##
-.classpath
-.project
-.settings/
-
-##Logs##
-*.log
-*.log.*
-
-##Maven (generated)##
 dependency-reduced-pom.xml
 .flattened-pom.xml
 
-##Eclipse / Spring Tools##
+# Logs and JVM crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# Eclipse and Spring Tools
+.classpath
+.project
+.settings/
 .factorypath
 .springBeans
 .sts4-cache/
 bin/
 
-##IntelliJ IDEA##
+# IntelliJ IDEA
 .idea/
 *.iml
 *.ipr
 *.iws
 
-##VS Code##
+# VS Code
 .vscode/
 
-##Sonar##
+# Sonar
 .scannerwork/
 .sonar/
 
-##JVM crash logs##
-hs_err_pid*
-replay_pid*
-
-##OS##
+# OS
 .DS_Store
 Thumbs.db
