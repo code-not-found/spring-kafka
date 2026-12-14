@@ -1,5 +1,9 @@
 # Spring Kafka Tutorials
 
+[![Build](https://github.com/code-not-found/spring-kafka/actions/workflows/build.yml/badge.svg)](https://github.com/code-not-found/spring-kafka/actions/workflows/build.yml)
+[![CodeQL](https://github.com/code-not-found/spring-kafka/actions/workflows/codeql.yml/badge.svg)](https://github.com/code-not-found/spring-kafka/actions/workflows/codeql.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=code-not-found_spring-kafka&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=code-not-found_spring-kafka)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=code-not-found_spring-kafka&metric=coverage)](https://sonarcloud.io/summary/new_code?id=code-not-found_spring-kafka)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 Below tutorials will help you get up and running with [Spring Kafka](https://spring.io/projects/spring-kafka) in record time.
@@ -40,7 +44,7 @@ _"Update pending" means the tutorial still uses the versions it was originally w
 ## Requirements
 
 * A JDK. The up-to-date tutorials use **Java 25**, a free open source build is available from [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=25).
-* Nothing else: every project contains the [Maven wrapper](https://maven.apache.org/tools/wrapper/), so you can build it with `./mvnw verify` (`mvnw verify` on Windows).
+* Nothing else: every project contains the [Maven wrapper](https://maven.apache.org/tools/wrapper/), so you can build it with `./mvnw verify` (`mvnw verify` on Windows). Run `./mvnw verify` in the repository root to build all up-to-date tutorials at once.
 
 ## References
 

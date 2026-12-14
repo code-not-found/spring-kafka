@@ -1,0 +1,48 @@
+name: Build
+
+on:
+  push:
+    branches: [master, 'modernize/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test and analyze
+    runs-on: ubuntu-latest
+    env:
+      # not available for pull requests from forks: the Sonar analysis is skipped then
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, needed by Sonar to blame code and detect new code
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+
+      - name: Build and test (with JaCoCo coverage)
+        run: >
+          ./mvnw -B -ntp
+          org.jacoco:jacoco-maven-plugin:0.8.16:prepare-agent
+          verify
+          org.jacoco:jacoco-maven-plugin:0.8.16:report
+
+      - name: Analyze with SonarQube Cloud
+        if: env.SONAR_TOKEN != ''
+        run: >
+          ./mvnw -B -ntp
+          org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.organization=code-not-found
+          -Dsonar.projectKey=code-not-found_spring-kafka
