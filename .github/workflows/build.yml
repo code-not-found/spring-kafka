@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [master, 'modernize/**']
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
