@@ -1,0 +1,4 @@
+# Maven wrapper scripts must keep their native line endings on every platform
+mvnw text eol=lf
+*.cmd text eol=crlf
+*.sh text eol=lf
