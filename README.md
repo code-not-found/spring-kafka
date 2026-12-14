@@ -39,7 +39,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring Kafka JSON Serializer Deserializer Example](spring-kafka-json/README.md) | Send and receive Java objects as JSON | Being updated |
+| [Spring Kafka JSON Serializer Deserializer Example](spring-kafka-json/README.md) | Send and receive Java objects as JSON | Up to date |
 | [Spring Kafka Apache Avro Serializer Deserializer Example](spring-kafka-avro/README.md) | Send and receive Avro messages with a custom serializer and deserializer | Being updated |
 
 ### Listeners
