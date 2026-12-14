@@ -5,12 +5,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
@@ -19,15 +19,21 @@ import org.springframework.kafka.core.ProducerFactory;
 import org.springframework.kafka.listener.MessageListenerContainer;
 import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
-import org.springframework.test.context.junit4.SpringRunner;
 
-import com.codenotfound.kafka.AllSpringKafkaTests;
+// the address of the embedded Kafka broker that is shared by all the test classes
+@SpringBootTest(properties = "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}")
+class SpringKafkaReceiverTest {
 
-@RunWith(SpringRunner.class)
-@SpringBootTest
-public class SpringKafkaReceiverTest {
+  private static final Logger LOGGER =
+      LoggerFactory.getLogger(SpringKafkaReceiverTest.class);
 
-  private static final Logger LOGGER = LoggerFactory.getLogger(SpringKafkaReceiverTest.class);
+  private static final String RECEIVER_TOPIC = "receiver.t";
+
+  // the number of partitions of the topic as configured in junit-platform.properties
+  private static final int PARTITIONS = 1;
+
+  @Value("${spring.kafka.bootstrap-servers}")
+  private String bootstrapServers;
 
   @Autowired
   private Receiver receiver;
@@ -37,38 +43,42 @@ public class SpringKafkaReceiverTest {
 
   private KafkaTemplate<String, String> template;
 
-  @Before
-  public void setUp() throws Exception {
+  @BeforeEach
+  void setUp() {
+    LOGGER.info("using the embedded Kafka broker at '{}'", bootstrapServers);
+
     // set up the Kafka producer properties
-    Map<String, Object> senderProperties =
-        KafkaTestUtils.senderProps(AllSpringKafkaTests.embeddedKafka.getBrokersAsString());
+    Map<String, Object> producerProperties =
+        KafkaTestUtils.producerProps(bootstrapServers);
 
     // create a Kafka producer factory
     ProducerFactory<String, String> producerFactory =
-        new DefaultKafkaProducerFactory<String, String>(senderProperties);
+        new DefaultKafkaProducerFactory<>(producerProperties);
 
     // create a Kafka template
     template = new KafkaTemplate<>(producerFactory);
     // set the default topic to send to
-    template.setDefaultTopic(AllSpringKafkaTests.RECEIVER_TOPIC);
+    template.setDefaultTopic(RECEIVER_TOPIC);
 
     // wait until the partitions are assigned
     for (MessageListenerContainer messageListenerContainer : kafkaListenerEndpointRegistry
         .getListenerContainers()) {
       ContainerTestUtils.waitForAssignment(messageListenerContainer,
-          AllSpringKafkaTests.embeddedKafka.getPartitionsPerTopic());
+          PARTITIONS);
     }
+
+    // the Receiver bean is shared with the other test classes
+    receiver.resetLatch();
   }
 
   @Test
-  public void testReceive() throws Exception {
+  void testReceive() throws Exception {
     // send the message
     String greeting = "Hello Spring Kafka Receiver!";
     template.sendDefault(greeting);
     LOGGER.debug("test-sender sent message='{}'", greeting);
 
-    receiver.getLatch().await(10000, TimeUnit.MILLISECONDS);
     // check that the message was received
-    assertThat(receiver.getLatch().getCount()).isEqualTo(0);
+    assertThat(receiver.getLatch().await(10, TimeUnit.SECONDS)).isTrue();
   }
 }
