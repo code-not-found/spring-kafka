@@ -20,4 +20,11 @@ class AvroSerializerTest {
           .isEqualTo(HexFormat.of().parseHex("104A6F686E20446F6502000A677265656E"));
     }
   }
+
+  @Test
+  void testSerializeNull() {
+    try (AvroSerializer<User> avroSerializer = new AvroSerializer<>()) {
+      assertThat(avroSerializer.serialize("avro.t", null)).isNull();
+    }
+  }
 }
