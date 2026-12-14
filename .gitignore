@@ -13,3 +13,34 @@ release.properties
 ##Logs##
 *.log
 *.log.*
+
+##Maven (generated)##
+dependency-reduced-pom.xml
+.flattened-pom.xml
+
+##Eclipse / Spring Tools##
+.factorypath
+.springBeans
+.sts4-cache/
+bin/
+
+##IntelliJ IDEA##
+.idea/
+*.iml
+*.ipr
+*.iws
+
+##VS Code##
+.vscode/
+
+##Sonar##
+.scannerwork/
+.sonar/
+
+##JVM crash logs##
+hs_err_pid*
+replay_pid*
+
+##OS##
+.DS_Store
+Thumbs.db
