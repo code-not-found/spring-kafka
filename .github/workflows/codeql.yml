@@ -51,6 +51,11 @@ jobs:
           java-version: 25
           cache: maven
 
+      - name: Download Maven (wrapper, with retries)
+        if: matrix.language == 'java-kotlin'
+        # outside of the CodeQL build tracer, which can make the wrapper download fail
+        run: ./mvnw -B -v || (sleep 15 && ./mvnw -B -v) || (sleep 45 && ./mvnw -B -v)
+
       - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
