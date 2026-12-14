@@ -6,45 +6,64 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=code-not-found_spring-kafka&metric=coverage)](https://sonarcloud.io/summary/new_code?id=code-not-found_spring-kafka)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Below tutorials will help you get up and running with [Spring Kafka](https://spring.io/projects/spring-kafka) in record time.
+Hands-on tutorials that get you up and running with [Spring for Apache Kafka](https://spring.io/projects/spring-kafka) in record time.
 
-The best part?
-
-They all come with **detailed explanations**, source code, and accompanying test cases. Every tutorial is a self-contained Maven project: the explanation is in the `README.md` of its folder, next to the code it describes.
-
-So here we go.
+Every tutorial is a **self-contained Maven project** with detailed explanations, working source code and a test that proves it works. The explanation lives in the `README.md` of each folder, right next to the code it describes. Everything is built and tested on every change with **Spring Boot 4.2**, **Spring Kafka 4.2** and **Java 25**.
 
 ## What is Spring Kafka?
 
 The Spring for Apache Kafka (`spring-kafka`) project applies **core Spring concepts** to the development of [Kafka](https://kafka.apache.org/)-based messaging solutions.
 
-It provides a _template_ as a high-level abstraction for sending messages. It also contains support for message-driven POJOs with `@KafkaListener` annotations and a listener container.
-
-Spring Kafka is a [Spring main project](https://spring.io/projects).
+It provides a _template_ as a high-level abstraction for sending messages. It also contains support for message-driven POJOs with `@KafkaListener` annotations and a listener container. With Spring Boot, all of this is auto-configured from a few properties.
 
 ## Tutorials
 
-_If you would like to request a new tutorial, [open an issue](https://github.com/code-not-found/spring-kafka/issues)._
+The tutorials are ordered as a learning path. If you are new to Spring Kafka, start at the top.
 
-| Tutorial | Status |
-| --- | --- |
-| [Spring Kafka Hello World Example](spring-kafka-hello-world/README.md) | Up to date |
-| [Spring Kafka Embedded Unit Test Example](spring-kafka-unit-test-classrule/README.md) | Up to date |
-| [Spring Kafka Spring Boot Example](spring-kafka-boot/README.md) | Update pending |
-| [Spring Kafka Batch Listener Example](spring-kafka-batch-listener/README.md) | Update pending |
-| [Spring Kafka JSON Serializer Deserializer Example](spring-kafka-json/README.md) | Update pending |
-| [Spring Kafka Apache Avro Serializer Deserializer Example](spring-kafka-avro/README.md) | Update pending |
-| [Spring Kafka Avro Bijection Example](spring-kafka-avro-bijection/README.md) | Update pending |
-| [Spring Kafka Integration Example](spring-kafka-spring-integration-helloworld/README.md) | Update pending |
-| [Spring Kafka Consume Multiple Topics Example](spring-kafka-multiple-topics/README.md) | Update pending |
-| [Spring Kafka Single Embedded Broker for Multiple Tests](spring-kafka-test-single-embedded/README.md) | Update pending |
+_Would you like to see another tutorial? [Open an issue](https://github.com/code-not-found/spring-kafka/issues)._
 
-_"Update pending" means the tutorial still uses the versions it was originally written for. The tutorials are being updated one by one to the latest Spring Boot and Java LTS._
+### Basics
+
+| Tutorial | What you will learn | Status |
+| --- | --- | --- |
+| [Spring Kafka Consumer Producer Example](spring-kafka-hello-world/README.md) | Send and receive a message with `KafkaTemplate` and `@KafkaListener`, using Spring Boot auto-configuration | Up to date |
+
+### Testing
+
+| Tutorial | What you will learn | Status |
+| --- | --- | --- |
+| [Spring Kafka Embedded Unit Test Example](spring-kafka-unit-test-classrule/README.md) | Test a producer and a consumer against an embedded Kafka broker | Up to date |
+| [Spring Kafka Single Embedded Broker for Multiple Tests](spring-kafka-test-single-embedded/README.md) | Share one embedded broker between all your test classes | Being updated |
+
+### Serialization
+
+| Tutorial | What you will learn | Status |
+| --- | --- | --- |
+| [Spring Kafka JSON Serializer Deserializer Example](spring-kafka-json/README.md) | Send and receive Java objects as JSON | Being updated |
+| [Spring Kafka Apache Avro Serializer Deserializer Example](spring-kafka-avro/README.md) | Send and receive Avro messages with a custom serializer and deserializer | Being updated |
+
+### Listeners
+
+| Tutorial | What you will learn | Status |
+| --- | --- | --- |
+| [Spring Kafka Consume Multiple Topics Example](spring-kafka-multiple-topics/README.md) | Consume different message types from multiple topics | Being updated |
+| [Spring Kafka Batch Listener Example](spring-kafka-batch-listener/README.md) | Receive messages in batches and configure the batch size | Being updated |
+
+### Integration
+
+| Tutorial | What you will learn | Status |
+| --- | --- | --- |
+| [Spring Kafka Spring Integration Example](spring-kafka-spring-integration-helloworld/README.md) | Send and receive messages through Spring Integration channels | Being updated |
 
 ## Requirements
 
-* A JDK. The up-to-date tutorials use **Java 25**, a free open source build is available from [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=25).
-* Nothing else: every project contains the [Maven wrapper](https://maven.apache.org/tools/wrapper/), so you can build it with `./mvnw verify` (`mvnw verify` on Windows). Run `./mvnw verify` in the repository root to build all up-to-date tutorials at once.
+* A JDK. The tutorials use **Java 25**, a free open source build is available from [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=25). Spring Boot 4 runs on Java 17 and higher, so an older JDK works if you change the `java.version` property in the `pom.xml`.
+* Nothing else: every project contains the [Maven wrapper](https://maven.apache.org/tools/wrapper/), so you build it with `./mvnw verify` (`mvnw verify` on Windows). Run `./mvnw verify` in the repository root to build all tutorials at once.
+* The tests use an embedded Kafka broker, so you do not need to install Kafka or Docker to run them.
+
+## Looking for the old versions?
+
+These tutorials used to target Spring Boot 1.5 and 2.1. That code is still available under the [`legacy` tag](https://github.com/code-not-found/spring-kafka/tree/legacy). Some tutorials there (a Spring Boot specific example, Avro with Twitter Bijection and a Java configuration example) were left out of this version because they are covered by the up-to-date tutorials above.
 
 ## References
 
