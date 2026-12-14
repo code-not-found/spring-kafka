@@ -1,0 +1,26 @@
+name: README check
+
+# Fails when the code shown in a tutorial README no longer matches the source code, for example
+# after Dependabot bumped a version in a pom.xml. Runs on every change, README-only ones included.
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: README code matches the source code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the code blocks in the tutorial READMEs
+        run: python3 .github/scripts/check_readme_code.py

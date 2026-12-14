@@ -114,6 +114,21 @@ The project is set up exactly like in the [Spring Kafka Hello World example](../
     </plugins>
   </build>
 
+  <profiles>
+    <profile>
+      <!-- hides JVM warnings in the test output that are not caused by our code: the Mockito agent
+        being loaded dynamically (and the class data sharing warning it causes) and Kafka's use of
+        sun.misc.Unsafe (options exist as of Java 24) -->
+      <id>quiet-tests</id>
+      <activation>
+        <jdk>[24,)</jdk>
+      </activation>
+      <properties>
+        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading --sun-misc-unsafe-memory-access=allow</argLine>
+      </properties>
+    </profile>
+  </profiles>
+
 </project>
 ```
 
@@ -141,6 +156,7 @@ logging:
 
 The annotation takes as attributes the number of partitions and the topics that need to be created on the broker. The below snippet shows how the embedded Kafka broker is defined in each test class.
 
+<!-- readme-check: skip -->
 ```java
 @EmbeddedKafka(partitions = 1, topics = "topic",
     bootstrapServersProperty = "spring.kafka.bootstrap-servers")
@@ -392,7 +408,7 @@ Maven will download the needed dependencies, compile the code and run the test c
 ```
 
 > [!NOTE]
-> You may see a few JVM warnings in the output (for example about Mockito or a Java agent being loaded dynamically). On Windows, an `ERROR ... Failed to close embedded Kafka cluster` with an `AccessDeniedException` can also appear when the embedded broker shuts down, because Windows will not delete a temporary file that is still locked. None of this affects the test result.
+> On Windows, an `ERROR ... Failed to close embedded Kafka cluster` with an `AccessDeniedException` can appear when the embedded broker shuts down, because Windows will not delete a temporary file that is still locked. It does not affect the test result.
 
 This concludes our example in which we test sending and receiving with Spring Kafka by starting an embedded Kafka broker.
 
