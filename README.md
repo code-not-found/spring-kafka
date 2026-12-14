@@ -29,7 +29,7 @@ _If you would like to request a new tutorial, [open an issue](https://github.com
 | Tutorial | Status |
 | --- | --- |
 | [Spring Kafka Hello World Example](spring-kafka-hello-world/README.md) | Up to date |
-| [Spring Kafka Embedded Unit Test Example](spring-kafka-unit-test-classrule/README.md) | Update pending |
+| [Spring Kafka Embedded Unit Test Example](spring-kafka-unit-test-classrule/README.md) | Up to date |
 | [Spring Kafka Spring Boot Example](spring-kafka-boot/README.md) | Update pending |
 | [Spring Kafka Batch Listener Example](spring-kafka-batch-listener/README.md) | Update pending |
 | [Spring Kafka JSON Serializer Deserializer Example](spring-kafka-json/README.md) | Update pending |
