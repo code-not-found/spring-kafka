@@ -22,6 +22,7 @@
     <module>spring-kafka-unit-test-classrule</module>
     <module>spring-kafka-test-single-embedded</module>
     <module>spring-kafka-json</module>
+    <module>spring-kafka-multiple-topics</module>
   </modules>
 
 </project>
