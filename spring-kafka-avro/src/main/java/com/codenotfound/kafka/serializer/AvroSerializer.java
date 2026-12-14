@@ -2,15 +2,12 @@ package com.codenotfound.kafka.serializer;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.Map;
+import java.util.HexFormat;
 
-import javax.xml.bind.DatatypeConverter;
-
-import org.apache.avro.generic.GenericDatumWriter;
-import org.apache.avro.generic.GenericRecord;
 import org.apache.avro.io.BinaryEncoder;
 import org.apache.avro.io.DatumWriter;
 import org.apache.avro.io.EncoderFactory;
+import org.apache.avro.specific.SpecificDatumWriter;
 import org.apache.avro.specific.SpecificRecordBase;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Serializer;
@@ -22,36 +19,25 @@ public class AvroSerializer<T extends SpecificRecordBase> implements Serializer<
   private static final Logger LOGGER = LoggerFactory.getLogger(AvroSerializer.class);
 
   @Override
-  public void close() {
-    // No-op
-  }
-
-  @Override
-  public void configure(Map<String, ?> arg0, boolean arg1) {
-    // No-op
-  }
-
-  @Override
   public byte[] serialize(String topic, T data) {
-    try {
-      byte[] result = null;
+    if (data == null) {
+      return null;
+    }
 
-      if (data != null) {
-        LOGGER.debug("data='{}'", data);
+    LOGGER.debug("data='{}'", data);
+    TrustedAvroClasses.trust(data.getClass());
 
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        BinaryEncoder binaryEncoder =
-            EncoderFactory.get().binaryEncoder(byteArrayOutputStream, null);
+    try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+      BinaryEncoder binaryEncoder =
+          EncoderFactory.get().binaryEncoder(byteArrayOutputStream, null);
 
-        DatumWriter<GenericRecord> datumWriter = new GenericDatumWriter<>(data.getSchema());
-        datumWriter.write(data, binaryEncoder);
+      DatumWriter<T> datumWriter = new SpecificDatumWriter<>(data.getSchema());
+      datumWriter.write(data, binaryEncoder);
 
-        binaryEncoder.flush();
-        byteArrayOutputStream.close();
+      binaryEncoder.flush();
+      byte[] result = byteArrayOutputStream.toByteArray();
 
-        result = byteArrayOutputStream.toByteArray();
-        LOGGER.debug("serialized data='{}'", DatatypeConverter.printHexBinary(result));
-      }
+      LOGGER.debug("serialized data='{}'", HexFormat.of().withUpperCase().formatHex(result));
       return result;
     } catch (IOException ex) {
       throw new SerializationException(

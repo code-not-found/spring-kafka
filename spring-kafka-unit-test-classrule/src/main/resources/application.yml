@@ -1,2 +1,13 @@
-kafka:
-  bootstrap-servers: localhost:9092
+spring:
+  kafka:
+    # list of host:port pairs used for establishing the initial connections to the Kafka cluster
+    bootstrap-servers: localhost:9092
+    consumer:
+      # allows a pool of processes to divide the work of consuming and processing records
+      group-id: receiver
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: DEBUG
+    org.apache.kafka.test.TestUtils: "OFF"

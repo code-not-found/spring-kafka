@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    Aggregator used to build and analyze all tutorials in one go (CI, Sonar).
+    It is NOT a parent: every tutorial is a standalone Maven project that can be
+    copied and built on its own.
+  -->
+  <groupId>com.codenotfound</groupId>
+  <artifactId>spring-kafka-tutorials</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>spring-kafka-tutorials</name>
+  <description>Spring Kafka tutorials</description>
+  <url>https://github.com/code-not-found/spring-kafka</url>
+
+  <modules>
+    <module>spring-kafka-hello-world</module>
+    <module>spring-kafka-unit-test-classrule</module>
+    <module>spring-kafka-test-single-embedded</module>
+    <module>spring-kafka-json</module>
+    <module>spring-kafka-multiple-topics</module>
+    <module>spring-kafka-batch-listener</module>
+    <module>spring-kafka-avro</module>
+    <module>spring-kafka-spring-integration-helloworld</module>
+  </modules>
+
+</project>

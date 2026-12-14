@@ -1,12 +1,9 @@
 package com.codenotfound.kafka.serializer;
 
 import java.util.Arrays;
+import java.util.HexFormat;
 import java.util.Map;
 
-import javax.xml.bind.DatatypeConverter;
-
-import org.apache.avro.generic.GenericRecord;
-import org.apache.avro.io.DatumReader;
 import org.apache.avro.io.Decoder;
 import org.apache.avro.io.DecoderFactory;
 import org.apache.avro.specific.SpecificDatumReader;
@@ -18,44 +15,56 @@ import org.slf4j.LoggerFactory;
 
 public class AvroDeserializer<T extends SpecificRecordBase> implements Deserializer<T> {
 
+  // consumer property with the class name of the Avro object to deserialize to
+  public static final String TARGET_TYPE_CONFIG = "avro.value.type";
+
   private static final Logger LOGGER = LoggerFactory.getLogger(AvroDeserializer.class);
 
-  protected final Class<T> targetType;
+  private Class<T> targetType;
+
+  // used by Kafka, the target type is read from the TARGET_TYPE_CONFIG property
+  public AvroDeserializer() {
+  }
 
   public AvroDeserializer(Class<T> targetType) {
     this.targetType = targetType;
   }
 
-  @Override
-  public void close() {
-    // No-op
-  }
-
-  @Override
-  public void configure(Map<String, ?> arg0, boolean arg1) {
-    // No-op
-  }
-
   @SuppressWarnings("unchecked")
   @Override
-  public T deserialize(String topic, byte[] data) {
-    try {
-      T result = null;
-
-      if (data != null) {
-        LOGGER.debug("data='{}'", DatatypeConverter.printHexBinary(data));
-
-        DatumReader<GenericRecord> datumReader =
-            new SpecificDatumReader<>(targetType.newInstance().getSchema());
-        Decoder decoder = DecoderFactory.get().binaryDecoder(data, null);
-
-        result = (T) datumReader.read(null, decoder);
-        LOGGER.debug("deserialized data='{}'", result);
+  public void configure(Map<String, ?> configs, boolean isKey) {
+    Object type = configs.get(TARGET_TYPE_CONFIG);
+    if (type != null) {
+      try {
+        targetType = (Class<T>) Class.forName(type.toString());
+      } catch (ClassNotFoundException ex) {
+        throw new IllegalArgumentException(
+            "Can't find the Avro class '" + type + "' set in " + TARGET_TYPE_CONFIG, ex);
       }
+    }
+  }
+
+  @Override
+  public T deserialize(String topic, byte[] data) {
+    if (data == null) {
+      return null;
+    }
+
+    TrustedAvroClasses.trust(targetType);
+    LOGGER.debug("data='{}'", HexFormat.of().withUpperCase().formatHex(data));
+
+    try {
+      // the schema to decode with is retrieved from the target type
+      SpecificDatumReader<T> datumReader = new SpecificDatumReader<>(targetType);
+      Decoder decoder = DecoderFactory.get().binaryDecoder(data, null);
+
+      T result = datumReader.read(null, decoder);
+
+      LOGGER.debug("deserialized data='{}'", result);
       return result;
     } catch (Exception ex) {
-      throw new SerializationException(
-          "Can't deserialize data '" + Arrays.toString(data) + "' from topic '" + topic + "'", ex);
+      throw new SerializationException("Can't deserialize data '" + Arrays.toString(data)
+          + "' from topic '" + topic + "'", ex);
     }
   }
 }
