@@ -47,7 +47,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Spring Kafka Consume Multiple Topics Example](spring-kafka-multiple-topics/README.md) | Consume different message types from multiple topics | Up to date |
-| [Spring Kafka Batch Listener Example](spring-kafka-batch-listener/README.md) | Receive messages in batches and configure the batch size | Being updated |
+| [Spring Kafka Batch Listener Example](spring-kafka-batch-listener/README.md) | Receive messages in batches and configure the batch size | Up to date |
 
 ### Integration
 
