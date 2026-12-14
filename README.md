@@ -26,7 +26,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring Kafka Consumer Producer Example](spring-kafka-hello-world/README.md) | Send and receive a message with `KafkaTemplate` and `@KafkaListener`, using Spring Boot auto-configuration | Up to date |
+| [Spring Kafka Hello World Example](spring-kafka-hello-world/README.md) | Send and receive a message with `KafkaTemplate` and `@KafkaListener`, using Spring Boot auto-configuration | Up to date |
 
 ### Testing
 
@@ -53,13 +53,13 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring Kafka Spring Integration Example](spring-kafka-spring-integration-helloworld/README.md) | Send and receive messages through Spring Integration channels | Being updated |
+| [Spring Kafka Spring Integration Example](spring-kafka-spring-integration-helloworld/README.md) | Send and receive messages through Spring Integration channels | Up to date |
 
 ## Requirements
 
 * A JDK. The tutorials use **Java 25**, a free open source build is available from [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=25). Spring Boot 4 runs on Java 17 and higher, so an older JDK works if you change the `java.version` property in the `pom.xml`.
 * Nothing else: every project contains the [Maven wrapper](https://maven.apache.org/tools/wrapper/), so you build it with `./mvnw verify` (`mvnw verify` on Windows). Run `./mvnw verify` in the repository root to build all tutorials at once.
-* The tests use an embedded Kafka broker, so you do not need to install Kafka or Docker to run them.
+* The tests use an embedded Kafka broker, so you do not need to install Kafka or Docker to run them. To run an example against a real broker, see [Run Apache Kafka Locally](docs/run-kafka-locally.md).
 
 ## Looking for the old versions?
 
