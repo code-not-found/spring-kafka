@@ -1,14 +1,17 @@
 # Spring Kafka Embedded Unit Test Example
 
-This guide will teach you everything you need to know about Spring Kafka Test.
+This guide walks you through the process of testing a Spring Kafka producer and consumer with the utilities in `spring-kafka-test`. The tests start an embedded Kafka broker, so they run without an external Kafka installation.
 
-How to test a consumer.
+## What You Will Build
 
-And how to test a producer.
+You will build two test classes for the sender and receiver of the [Spring Kafka Hello World example](../spring-kafka-hello-world/README.md). The first checks that the `Sender` publishes a message to a topic. The second checks that the `Receiver` consumes a message from a topic.
 
-Using an embedded Kafka broker.
+## What You Need
 
-Let's get started.
+* About 15 minutes
+* A favorite text editor or IDE
+* A JDK, version 17 or later. The example uses Java 25.
+* Nothing else: the Maven wrapper downloads Maven for you, and the tests start their own Kafka broker, so you don't need to install Maven, Kafka or Docker.
 
 > [!TIP]
 > If you want to learn more about Spring Kafka, head over to the [Spring Kafka tutorials page](../README.md).
@@ -33,7 +36,7 @@ Tools used:
 * Spring Kafka 4.2
 * Spring Boot 4.2
 * Java 25
-* Maven 3.9 (provided by the Maven wrapper)
+* Maven 3.10 (provided by the Maven wrapper)
 
 The project has the following directory structure:
 
@@ -184,7 +187,7 @@ The listener is started by starting the container. To avoid sending a message be
 
 The actual test consists of sending a greeting and asserting that the received value is the same as the one that was sent.
 
-The Spring Kafka Test JAR ships with some [AssertJ conditions](https://docs.spring.io/spring-kafka/reference/testing.html) (`KafkaConditions`) that allow checking whether the key, value or partition of a received message matches an expected value. In the below test we use them to check the value and the key of the received message. As we did not set a key when sending, we expect it to be `null`.
+The Spring Kafka Test JAR ships with [AssertJ conditions](https://docs.spring.io/spring-kafka/reference/testing.html#assertj-conditions) that allow checking whether the key, value, partition or timestamp of a received message matches an expected value. They are static methods of the [`KafkaConditions`](https://docs.spring.io/spring-kafka/api/org/springframework/kafka/test/assertj/KafkaConditions.html) class: `key()`, `value()`, `keyValue()`, `partition()` and `timestamp()`. In the below test we use them to check the value and the key of the received message. As we did not set a key when sending, we expect it to be `null`.
 
 ```java
 package com.codenotfound.kafka.producer;

@@ -1,9 +1,14 @@
-"""Check that the code shown in the tutorial READMEs matches the source code.
+"""Check that the code and the versions shown in the tutorial READMEs match the source code.
 
 Every java, xml, yaml, json and properties code block in a tutorial README.md must be the
 content (or an excerpt) of a file in the same tutorial folder. Indentation is ignored, so an
 excerpt may be un-indented. Put <!-- readme-check: skip --> on the line before a block that
 is an illustration rather than a copy of the code.
+
+The versions in the "Tools used" list of a tutorial README.md (Maven, Spring Boot, Java and
+Apache Avro) must match the Maven wrapper and the pom.xml of the tutorial, for example
+"Maven 3.10" for a wrapper that downloads Maven 3.10.3. So must the Spring Boot version in
+a pre-filled Spring Initializr link.
 
 Usage: python .github/scripts/check_readme_code.py [repository root]
 """
@@ -16,6 +21,8 @@ CHECKED_LANGUAGES = {"java", "xml", "yaml", "json", "properties"}
 SOURCE_SUFFIXES = {".java", ".xml", ".yml", ".yaml", ".json", ".avsc", ".properties"}
 SKIP_MARKER = "<!-- readme-check: skip -->"
 BLOCK = re.compile(r"^```(\w+)\n(.*?)^```", re.MULTILINE | re.DOTALL)
+TOOL = re.compile(r"^\* (Maven|Spring Boot|Java|Apache Avro) (\d+(?:\.\d+)*)\b", re.MULTILINE)
+INITIALIZR_BOOT_VERSION = re.compile(r"start\.spring\.io/[^)\s]*platformVersion=([\d.]+)")
 
 
 def lines(text):
@@ -50,14 +57,53 @@ def check_tutorial(folder):
     return problems
 
 
+def find(pattern, path):
+    match = re.search(pattern, path.read_text(encoding="utf-8"), re.DOTALL) if path.exists() else None
+    return match.group(1) if match else None
+
+
+def actual_versions(folder):
+    """The versions the tutorial really uses, by the name used in the "Tools used" list."""
+    pom = folder / "pom.xml"
+    return {
+        "Maven": find(r"apache-maven-([\d.]+)-bin",
+                      folder / ".mvn" / "wrapper" / "maven-wrapper.properties"),
+        "Spring Boot": find(r"<parent>.*?<version>([^<]+)</version>", pom),
+        "Java": find(r"<java\.version>([^<]+)</java\.version>", pom),
+        "Apache Avro": find(r"<avro\.version>([^<]+)</avro\.version>", pom),
+    }
+
+
+def matches(shown, actual):
+    """'3.10' matches '3.10.3': the shown version is the start of the actual one."""
+    return actual is not None and actual.split(".")[:len(shown.split("."))] == shown.split(".")
+
+
+def check_versions(folder):
+    readme = (folder / "README.md").read_text(encoding="utf-8")
+    actual = actual_versions(folder)
+    shown = [(m.group(1), m.group(2), m.start()) for m in TOOL.finditer(readme)]
+    shown += [("Spring Boot", m.group(1), m.start())
+              for m in INITIALIZR_BOOT_VERSION.finditer(readme)]
+    problems = []
+    for tool, version, position in shown:
+        if not matches(version, actual[tool]):
+            line_number = readme.count("\n", 0, position) + 1
+            problems.append(f"{folder.name}/README.md:{line_number}: shows {tool} {version}, "
+                            f"but {folder.name}/ uses {actual[tool] or 'no version'}")
+    return problems
+
+
 def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     tutorials = sorted(p.parent for p in root.glob("*/README.md") if (p.parent / "pom.xml").exists())
     problems = [problem for folder in tutorials for problem in check_tutorial(folder)]
-    for problem in problems:
+    version_problems = [problem for folder in tutorials for problem in check_versions(folder)]
+    for problem in problems + version_problems:
         print(problem)
-    print(f"Checked {len(tutorials)} tutorials: {len(problems)} code block(s) out of sync.")
-    return 1 if problems else 0
+    print(f"Checked {len(tutorials)} tutorials: {len(problems)} code block(s) and "
+          f"{len(version_problems)} version(s) out of sync.")
+    return 1 if problems or version_problems else 0
 
 
 if __name__ == "__main__":

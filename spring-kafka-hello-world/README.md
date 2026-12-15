@@ -1,10 +1,17 @@
 # Spring Kafka Hello World Example
 
-In this tutorial, you're going to learn how to create a [Spring Kafka](https://spring.io/projects/spring-kafka) _Hello World_ example that uses [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/). You will build a **sender** that produces a message and a **receiver** that consumes it, and you will verify the whole flow with an automated test that runs against an embedded Kafka broker.
+This guide walks you through the process of sending and receiving a message with [Spring for Apache Kafka](https://spring.io/projects/spring-kafka), [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/). It is the starting point for the other tutorials in this repository, so it is a good place to begin if you are new to Spring Kafka.
 
-So if you're a Spring Kafka beginner, **you'll love this guide**.
+## What You Will Build
 
-Let's get started.
+You will build an application with a **sender** that publishes a message to a Kafka topic and a **receiver** that consumes it. An automated test proves that the message makes the round trip, using an embedded Kafka broker.
+
+## What You Need
+
+* About 15 minutes
+* A favorite text editor or IDE
+* A JDK, version 17 or later. The example uses Java 25.
+* Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.
 
 > [!TIP]
 > If you want to learn more about Spring Kafka, head over to the [Spring Kafka tutorials page](../README.md).
@@ -26,7 +33,7 @@ Tools used:
 * Spring Kafka 4.2
 * Spring Boot 4.2
 * Java 25
-* Maven 3.9 (provided by the Maven wrapper)
+* Maven 3.10 (provided by the Maven wrapper)
 
 Our project has the following directory structure:
 
@@ -72,7 +79,7 @@ The generated project contains [Spring Boot Starters](https://docs.spring.io/spr
 * `spring-boot-starter-kafka-test` is a test-scoped starter. It includes the libraries to test Spring Boot applications ([JUnit](https://junit.org/), [AssertJ](https://assertj.github.io/doc/) and [Mockito](https://site.mockito.org/)) and `spring-kafka-test`, which gives us an embedded Kafka broker to use in our test.
 
 > [!NOTE]
-> The **version of Spring Kafka is linked to the version of the Apache Kafka client** that is used. You need to align the version of Spring Kafka to the version of the Kafka broker you connect to. For more information consult [the complete Kafka client compatibility list](https://spring.io/projects/spring-kafka#kafka-client-compatibility).
+> Each **version of Spring Kafka is built for a specific version of the Apache Kafka client** (`kafka-clients`), and Spring Boot manages both for you. Spring Boot 4.2 uses Spring Kafka 4.2 with the Kafka 4.4 client. The client can talk to brokers of other versions too: a Kafka 4.x client works with brokers from version 2.1 onwards. The [Spring for Apache Kafka project page](https://spring.io/projects/spring-kafka#overview) has a table that shows which `kafka-clients` and Spring Boot versions belong to each Spring Kafka version. Scroll down to the _Kafka Client and Spring Boot Compatibility_ section on the _Overview_ tab.
 
 In the plugins section, you'll find the [Spring Boot Maven Plugin](https://docs.spring.io/spring-boot/maven-plugin/): `spring-boot-maven-plugin`. It allows us to build a single, runnable "uber-jar". This is a convenient way to execute and transport code. Also, the plugin allows you to start the example via a Maven command.
 
@@ -167,9 +174,16 @@ public class SpringKafkaApplication {
 }
 ```
 
-Spring Boot **auto-configures Spring Kafka** for us. Based on the properties we provide, it creates and wires the `KafkaTemplate` (and its `ProducerFactory`), the `ConsumerFactory`, and the listener container factory used by `@KafkaListener`. This means the amount of code we have to write is reduced to a bare minimum.
+Spring Boot **auto-configures Spring Kafka** for us. Because `spring-kafka` is on the classpath, Spring Boot creates the Kafka beans we need with sensible defaults, so we don't write any Kafka configuration code. We only set properties when we want something other than the default. The table shows which beans Spring Boot creates, what uses them and which properties configure them:
 
-Create an `application.yml` [YAML](https://yaml.org/) properties file under `src/main/resources`. The properties under `spring.kafka` are [picked up by Spring Boot](https://docs.spring.io/spring-boot/reference/messaging/kafka.html) to configure the Kafka producer and consumer.
+| Bean created by Spring Boot | Used by | Configured by |
+| --- | --- | --- |
+| `ProducerFactory` | the `KafkaTemplate`, to create Kafka producers | `spring.kafka.bootstrap-servers` and `spring.kafka.producer.*` |
+| `KafkaTemplate` | our `Sender`, to send messages | `spring.kafka.template.*` (for example a default topic) |
+| `ConsumerFactory` | the listener container factory, to create Kafka consumers | `spring.kafka.bootstrap-servers` and `spring.kafka.consumer.*` |
+| `ConcurrentKafkaListenerContainerFactory` | every `@KafkaListener` method, like the one in our `Receiver` | `spring.kafka.listener.*` |
+
+Create an `application.yml` [YAML](https://yaml.org/) properties file under `src/main/resources`. The properties under `spring.kafka` are [picked up by Spring Boot](https://docs.spring.io/spring-boot/reference/messaging/kafka.html) to configure these beans.
 
 ```yaml
 spring:
@@ -188,10 +202,17 @@ logging:
     com.codenotfound: INFO
 ```
 
+This is what each property does, and which bean it ends up in:
+
+* `bootstrap-servers` is the address of the Kafka broker. Both the `ProducerFactory` and the `ConsumerFactory` use it, so the `KafkaTemplate` and the listener connect to the same broker.
+* `consumer.group-id` goes to the `ConsumerFactory`. It is the consumer group of our `@KafkaListener`. Kafka divides the partitions of a topic over the consumers in a group.
+* `consumer.auto-offset-reset` also goes to the `ConsumerFactory`. When the group has no committed offset yet, `earliest` makes the listener start reading at the beginning of the topic. This way it also receives a message that was sent before the listener was connected.
+* We don't set any `spring.kafka.producer.*`, `spring.kafka.template.*` or `spring.kafka.listener.*` properties, so the `ProducerFactory`, the `KafkaTemplate` and the listener container factory use their defaults.
+
 A message in Kafka is a key-value pair with a small amount of associated metadata. As Kafka stores and transports `byte` arrays, the key and value need to be serialized. Spring Boot uses the `StringSerializer` and `StringDeserializer` by default, which is exactly what we need as this example sends and receives a simple `String`.
 
 > [!NOTE]
-> If you would like to send more complex objects you could, for example, use an Avro Kafka serializer or the `JsonSerializer` that ships with Spring Kafka. These are covered in the [other Spring Kafka tutorials](../README.md).
+> If you would like to send more complex objects you could, for example, use an Avro Kafka serializer or the `JacksonJsonSerializer` that ships with Spring Kafka. These are covered in the [other Spring Kafka tutorials](../README.md).
 
 For a complete list of the available properties, consult the [Spring Boot reference documentation](https://docs.spring.io/spring-boot/appendix/application-properties/index.html#appendix.application-properties.integration) (look for the `spring.kafka.*` entries).
 

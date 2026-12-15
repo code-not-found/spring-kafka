@@ -1,8 +1,17 @@
 # Spring Kafka JSON Serializer Deserializer Example
 
-[JSON](https://www.json.org/) (JavaScript Object Notation) is a lightweight data-interchange format that uses human-readable text to transmit data objects. It is built on two structures: a collection of name/value pairs and an ordered list of values.
+This guide walks you through the process of sending and receiving Java objects as [JSON](https://www.json.org/) with Spring Kafka, Spring Boot and Maven. JSON (JavaScript Object Notation) is a lightweight, human-readable data-interchange format, which makes it a popular choice for Kafka messages.
 
-The following tutorial illustrates how to send and receive a Java object as JSON to and from Apache Kafka using Spring Kafka, Spring Boot and Maven.
+## What You Will Build
+
+You will build an application that sends a `Car` object to a Kafka topic and receives it again. Spring Kafka's JSON serializer turns the object into JSON on the way out, and the JSON deserializer turns it back into a `Car` on the way in.
+
+## What You Need
+
+* About 15 minutes
+* A favorite text editor or IDE
+* A JDK, version 17 or later. The example uses Java 25.
+* Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.
 
 > [!TIP]
 > If you want to learn more about Spring Kafka, head over to the [Spring Kafka tutorials page](../README.md).
@@ -14,9 +23,9 @@ Tools used:
 * Spring Kafka 4.2
 * Spring Boot 4.2
 * Java 25
-* Maven 3.9 (provided by the Maven wrapper)
+* Maven 3.10 (provided by the Maven wrapper)
 
-[Apache Kafka](https://kafka.apache.org/) stores and transports `byte` arrays in its topics. It ships with a number of [built-in (de)serializers](https://kafka.apache.org/documentation/#producerconfigs_key.serializer), but a JSON one is not included. Luckily, Spring Kafka includes a support package with a [JSON serializer and deserializer](https://docs.spring.io/spring-kafka/reference/kafka/serdes.html) that use [Jackson](https://github.com/FasterXML/jackson) under the hood: `JacksonJsonSerializer` and `JacksonJsonDeserializer`.
+[Apache Kafka](https://kafka.apache.org/) stores and transports `byte` arrays in its topics. It ships with a number of [built-in (de)serializers](https://kafka.apache.org/44/streams/developer-guide/datatypes/#primitive-and-basic-types) for types such as `String`, `Long` and `byte[]`, but a JSON one is not included. Luckily, Spring Kafka includes a support package with a [JSON serializer and deserializer](https://docs.spring.io/spring-kafka/reference/kafka/serdes.html) that use [Jackson](https://github.com/FasterXML/jackson) under the hood: `JacksonJsonSerializer` and `JacksonJsonDeserializer`.
 
 > [!NOTE]
 > Spring Kafka 4 is built on Jackson 3. The `JsonSerializer` and `JsonDeserializer` that older versions of this tutorial used (Jackson 2) are deprecated and will be removed in a future version. Use the `JacksonJson*` classes for new code.

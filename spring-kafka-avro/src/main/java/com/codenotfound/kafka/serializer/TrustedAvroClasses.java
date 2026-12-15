@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.apache.avro.util.ClassSecurityValidator;
 
 /**
- * Since Avro 1.12 only a small set of classes is trusted when Avro resolves a class from a schema
+ * Since Avro 1.12.2 only a small set of classes is trusted when Avro resolves a class from a schema
  * name. This helper adds the generated Avro classes that are (de)serialized to the trusted classes.
  */
 final class TrustedAvroClasses {

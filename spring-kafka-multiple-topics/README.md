@@ -1,10 +1,17 @@
 # Spring Kafka Consume Multiple Topics Example
 
-Real applications rarely consume a single type of message. An order service may listen to a topic with payments and another one with shipments, and each of them carries a different kind of message.
+This guide walks you through the process of **consuming different message types from multiple Kafka topics** with Spring Kafka and Spring Boot. Real applications rarely consume a single type of message. An order service, for example, may listen to one topic with payments and another one with shipments.
 
-In this tutorial you'll learn how to **consume different message types from multiple Kafka topics** with Spring Kafka and Spring Boot. You'll use one listener method per topic and let Spring Kafka convert each JSON message to the Java type that the method expects.
+## What You Will Build
 
-Let's get started.
+You will build an application that sends a `Foo` object to one topic and a `Bar` object to another. A receiver has one listener method per topic, and Spring Kafka converts each JSON message to the Java type that the method expects.
+
+## What You Need
+
+* About 15 minutes
+* A favorite text editor or IDE
+* A JDK, version 17 or later. The example uses Java 25.
+* Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.
 
 > [!TIP]
 > If you want to learn more about Spring Kafka, head over to the [Spring Kafka tutorials page](../README.md).
@@ -16,7 +23,7 @@ Tools used:
 * Spring Kafka 4.2
 * Spring Boot 4.2
 * Java 25
-* Maven 3.9 (provided by the Maven wrapper)
+* Maven 3.10 (provided by the Maven wrapper)
 
 This example builds on the [Spring Kafka JSON Serializer Deserializer Example](../spring-kafka-json/README.md). The `pom.xml` is identical, apart from the name of the project: it contains the `spring-boot-starter-kafka` dependency, the `spring-boot-starter-jackson` dependency for JSON support and, in test scope, the `spring-boot-starter-kafka-test` dependency. The Hello World example explains [how to generate the project](../spring-kafka-hello-world/README.md) and how to use the Maven wrapper.
 

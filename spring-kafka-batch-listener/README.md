@@ -1,8 +1,17 @@
 # Spring Kafka Batch Listener Example
 
-Spring Kafka `@KafkaListener` methods can be configured to receive a **batch of consumer records** from a single consumer poll, instead of one record at a time. This is useful when you can process messages more efficiently in bulk, for example by writing them to a database in a single call.
+This guide walks you through the process of setting up a Spring Kafka **batch listener** with Spring Boot and Maven. A batch listener receives all the records of a single consumer poll at once, instead of one record at a time. This is useful when you can process messages more efficiently in bulk, for example by writing them to a database in a single call.
 
-The following example shows how to set up a batch listener using Spring Kafka, Spring Boot and Maven.
+## What You Will Build
+
+You will build an application that sends 20 messages to a Kafka topic and a `@KafkaListener` that receives them in batches of at most 10 messages. A test checks that all messages arrive and that no batch is larger than the configured size.
+
+## What You Need
+
+* About 15 minutes
+* A favorite text editor or IDE
+* A JDK, version 17 or later. The example uses Java 25.
+* Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.
 
 > [!TIP]
 > If you want to learn more about Spring Kafka, head over to the [Spring Kafka tutorials page](../README.md).
@@ -14,7 +23,7 @@ Tools used:
 * Spring Kafka 4.2
 * Spring Boot 4.2
 * Java 25
-* Maven 3.9 (provided by the Maven wrapper)
+* Maven 3.10 (provided by the Maven wrapper)
 
 The general project setup and the `Sender` are identical to the [Spring Kafka Hello World example](../spring-kafka-hello-world/README.md), so we won't go into detail on how they are set up. The only difference is that the `send()` method of the `Sender` takes the topic as a parameter:
 

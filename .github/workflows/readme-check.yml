@@ -1,7 +1,8 @@
 name: README check
 
-# Fails when the code shown in a tutorial README no longer matches the source code, for example
-# after Dependabot bumped a version in a pom.xml. Runs on every change, README-only ones included.
+# Fails when the code or the versions (Maven, Spring Boot, Java, Avro) shown in a tutorial README
+# no longer match the source code, for example after Dependabot bumped a version in a pom.xml or
+# the Maven wrapper. Runs on every change, README-only ones included.
 on:
   push:
     branches: [master]

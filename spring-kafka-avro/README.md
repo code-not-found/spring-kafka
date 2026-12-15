@@ -1,8 +1,17 @@
 # Spring Kafka Apache Avro Serializer Deserializer Example
 
-[Apache Avro](https://avro.apache.org/) is a data serialization system. It uses a JSON [schema](https://avro.apache.org/docs/current/specification/) to describe the data and serializes it to a compact binary format. Because the schema defines the structure, a reader can always tell what the bytes mean.
+This guide walks you through the process of sending and receiving [Apache Avro](https://avro.apache.org/) objects with Spring Kafka, Spring Boot and Maven. Avro is a data serialization system. It uses a JSON [schema](https://avro.apache.org/docs/1.12.0/specification/) to describe the data and serializes it to a compact binary format. You write the Avro serializer and deserializer yourself, so you can see what happens under the hood.
 
-The following tutorial illustrates how to send and receive an Avro object to and from Apache Kafka using Spring Kafka, Spring Boot and Maven. We write the Avro serializer and deserializer ourselves, so you can see what happens under the hood.
+## What You Will Build
+
+You will build an application that sends a `User` object to a Kafka topic and receives it again. The `User` class is generated from an Avro schema during the build, and a custom serializer and deserializer convert it to and from Avro's binary format.
+
+## What You Need
+
+* About 15 minutes
+* A favorite text editor or IDE
+* A JDK, version 17 or later. The example uses Java 25.
+* Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.
 
 > [!TIP]
 > If you want to learn more about Spring Kafka, head over to the [Spring Kafka tutorials page](../README.md).
@@ -18,7 +27,7 @@ Tools used:
 * Spring Boot 4.2
 * Apache Avro 1.12
 * Java 25
-* Maven 3.9 (provided by the Maven wrapper)
+* Maven 3.10 (provided by the Maven wrapper)
 
 We base the below example on the [Spring Kafka Hello World example](../spring-kafka-hello-world/README.md), which also explains how to generate the project with Spring Initializr and how to use the Maven wrapper. Two things are added to the Maven POM file:
 
@@ -136,7 +145,7 @@ When you run `./mvnw generate-sources` (this also happens as part of every build
 
 ## Avro Serializer
 
-Kafka stores `byte[]`, so we need a [Serializer](https://kafka.apache.org/documentation/#producerconfigs_value.serializer) that turns a `User` into bytes. The Avro `SpecificDatumWriter` writes the object, using the schema of the generated class, to a binary encoder.
+Kafka stores `byte[]`, so we need a [Serializer](https://kafka.apache.org/44/configuration/producer-configs/#producerconfigs_value.serializer) that turns a `User` into bytes. The Avro `SpecificDatumWriter` writes the object, using the schema of the generated class, to a binary encoder.
 
 ```java
 package com.codenotfound.kafka.serializer;
@@ -190,8 +199,22 @@ public class AvroSerializer<T extends SpecificRecordBase> implements Serializer<
 
 The class is generic: it works with any class generated from an Avro schema (`SpecificRecordBase`).
 
-> [!NOTE]
-> Since version 1.12, Avro only trusts a small set of classes when it looks up a class by the name in a schema. Without further configuration a generated class such as `example.avro.User` fails with `SecurityException: Forbidden example.avro.User! This class is not trusted to be included in Avro schemas`. You can set the `org.apache.avro.SERIALIZABLE_CLASSES` or `org.apache.avro.SERIALIZABLE_PACKAGES` system property, or, as done here, register the class through the API with the small `TrustedAvroClasses` helper below. The serializer and deserializer call it with the class they handle.
+### Trusting the Generated Class
+
+The serializer calls `TrustedAvroClasses.trust()` before it writes anything. This is not specific to Kafka or Spring: it is needed by any Java code that uses generated Avro classes with **Avro 1.12.2 or newer**.
+
+To read or write a generated class, Avro looks up the class by the name in the schema (here `example.avro.User`). An attacker who controls a schema could use this lookup to make Avro instantiate an arbitrary class. To prevent that, [Avro 1.12.2](https://github.com/apache/avro/releases/tag/release-1.12.2) only loads classes that are trusted. Out of the box, only a small set of JDK classes like `String` and `Integer` is trusted, so our own `User` class is refused:
+
+```text
+java.lang.SecurityException: Forbidden example.avro.User! This class is not trusted to be included in Avro schemas.
+```
+
+There are two ways to trust a class, as described in the Avro release notes:
+
+* Set the `org.apache.avro.SERIALIZABLE_PACKAGES` (or `org.apache.avro.SERIALIZABLE_CLASSES`) system property, for example `-Dorg.apache.avro.SERIALIZABLE_PACKAGES=example.avro` on the `java` command line. The property must be set before Avro is first used, and it has to be set for every way you start the application, the tests included.
+* Register the class through the `ClassSecurityValidator` API in code.
+
+This example uses the second option, so it works without any extra setup. The small `TrustedAvroClasses` helper below adds a class to Avro's trusted classes. The serializer and the deserializer call it with the class they handle, so only the classes that are actually sent or received are trusted.
 
 ```java
 package com.codenotfound.kafka.serializer;
@@ -202,7 +225,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.apache.avro.util.ClassSecurityValidator;
 
 /**
- * Since Avro 1.12 only a small set of classes is trusted when Avro resolves a class from a schema
+ * Since Avro 1.12.2 only a small set of classes is trusted when Avro resolves a class from a schema
  * name. This helper adds the generated Avro classes that are (de)serialized to the trusted classes.
  */
 final class TrustedAvroClasses {

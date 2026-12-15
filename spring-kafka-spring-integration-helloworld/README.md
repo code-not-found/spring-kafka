@@ -1,8 +1,17 @@
 # Spring Kafka Spring Integration Example
 
-[Spring Integration](https://spring.io/projects/spring-integration) extends the Spring programming model to support the well-known [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/). It enables lightweight messaging within Spring-based applications and supports integration with external systems via declarative adapters.
+This guide walks you through the process of sending messages to and receiving messages from [Apache Kafka](https://kafka.apache.org/) with [Spring Integration](https://spring.io/projects/spring-integration), Spring Kafka, Spring Boot and Maven. Spring Integration extends the Spring programming model to support the well-known [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/). Its [Kafka support](https://docs.spring.io/spring-integration/reference/kafka.html) provides inbound and outbound channel adapters that connect message channels to Kafka topics.
 
-The [Spring Integration Kafka](https://docs.spring.io/spring-integration/reference/kafka.html) extension provides inbound and outbound channel adapters for [Apache Kafka](https://kafka.apache.org/). In this tutorial we configure, build and run an example in which we send messages to and receive messages from Apache Kafka using Spring Integration, Spring Kafka, Spring Boot and Maven.
+## What You Will Build
+
+You will build an application that sends messages to a Spring Integration channel. An outbound channel adapter publishes them to a Kafka topic. An inbound channel adapter consumes them from that topic again and passes them to a second channel, where a handler receives them. A test sends 10 messages through this flow and checks that all of them arrive.
+
+## What You Need
+
+* About 15 minutes
+* A favorite text editor or IDE
+* A JDK, version 17 or later. The example uses Java 25.
+* Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.
 
 > [!TIP]
 > If you want to learn more about Spring Kafka, head over to the [Spring Kafka tutorials page](../README.md).
@@ -15,7 +24,7 @@ Tools used:
 * Spring Kafka 4.2
 * Spring Boot 4.2
 * Java 25
-* Maven 3.9 (provided by the Maven wrapper)
+* Maven 3.10 (provided by the Maven wrapper)
 
 We base the below example on the [Spring Kafka Hello World example](../spring-kafka-hello-world/README.md), which also explains how to generate the project with Spring Initializr and how to use the Maven wrapper. Compared to that example, the Maven POM file gets two extra dependencies: the `spring-boot-starter-integration` starter, which brings in Spring Integration, and `spring-integration-kafka` for the Kafka channel adapters. Spring Boot manages the version of both.
 
