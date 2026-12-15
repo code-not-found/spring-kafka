@@ -1,6 +1,6 @@
 """Check that the code and the versions shown in the tutorial READMEs match the source code.
 
-Every java, xml, yaml, json, properties, html, xhtml, css and sql code block in a tutorial
+Every java, xml, yaml, json, properties, html, xhtml, css, sql and proto code block in a tutorial
 README.md must be the content (or an excerpt) of a file in the same tutorial folder.
 Indentation is ignored, so an excerpt may be un-indented. Put <!-- readme-check: skip --> on
 the line before a block that is an illustration rather than a copy of the code.
@@ -15,9 +15,13 @@ are checked:
 * Java: the java.version property
 * the tools in TOOL_PROPERTIES: the pom.xml property named there, e.g. joinfaces.version
 
+Only the tools a README lists are checked, so a plain Java tutorial without Spring Boot simply
+leaves "* Spring Boot" out of its list.
+
 A version that is managed by a BOM is not in the pom.xml. Write it with "(managed by ...)",
-e.g. "* PrimeFaces 16.0 (managed by JoinFaces)": it is skipped when the pom.xml does not set
-the property, so check it by hand when the BOM changes.
+e.g. "* PrimeFaces 16.0 (managed by JoinFaces)" or "* gRPC Java 1.84 (managed by Spring Boot)":
+it is skipped when the pom.xml does not set the property, so check it by hand when the BOM
+changes.
 
 Usage: python .github/scripts/check_readme_code.py [repository root]
 """
@@ -26,9 +30,10 @@ import pathlib
 import re
 import sys
 
-CHECKED_LANGUAGES = {"java", "xml", "yaml", "json", "properties", "html", "xhtml", "css", "sql"}
+CHECKED_LANGUAGES = {"java", "xml", "yaml", "json", "properties", "html", "xhtml", "css", "sql",
+                     "proto"}
 SOURCE_SUFFIXES = {".java", ".xml", ".wsdl", ".xsd", ".yml", ".yaml", ".json", ".avsc",
-                   ".properties", ".xhtml", ".html", ".css", ".sql"}
+                   ".properties", ".xhtml", ".html", ".css", ".sql", ".proto"}
 SKIP_MARKER = "<!-- readme-check: skip -->"
 TOOL_PROPERTIES = {
     "Apache Avro": "avro.version",
@@ -40,6 +45,13 @@ TOOL_PROPERTIES = {
     "Jetty": "jetty.version",
     "WildFly": "wildfly.version",
     "Open Liberty": "liberty.version",
+    "Spring gRPC": "spring-grpc.version",
+    "gRPC Java": "grpc-java.version",
+    "Protocol Buffers": "protobuf-java.version",
+    "Jakarta XML Binding": "jakarta.xml.bind-api.version",
+    "Eclipse Implementation of JAXB": "jaxb-runtime.version",
+    "JUnit": "junit.version",
+    "AssertJ": "assertj.version",
 }
 MANAGED_MARKER = "(managed by "
 BLOCK = re.compile(r"^```(\w+)\n(.*?)^```", re.MULTILINE | re.DOTALL)
