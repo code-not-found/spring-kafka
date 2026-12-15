@@ -52,6 +52,8 @@ TOOL_PROPERTIES = {
     "Eclipse Implementation of JAXB": "jaxb-runtime.version",
     "JUnit": "junit.version",
     "AssertJ": "assertj.version",
+    "SLF4J": "slf4j.version",
+    "Logback": "logback.version",
 }
 MANAGED_MARKER = "(managed by "
 BLOCK = re.compile(r"^```(\w+)\n(.*?)^```", re.MULTILINE | re.DOTALL)
