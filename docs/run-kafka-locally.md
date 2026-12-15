@@ -2,7 +2,7 @@
 
 The tutorials in this repository test against an embedded Kafka broker, so you do not need to install anything to run them. If you want to run an application against a real broker, for example to try the `main` method of an example, the quickest way to get one is the official Docker image or the downloaded Kafka distribution.
 
-Apache Kafka 4 no longer uses ZooKeeper: a single process runs in [KRaft](https://kafka.apache.org/documentation/#kraft) mode and acts as both broker and controller. If you followed the old tutorial on installing Kafka and ZooKeeper on Windows, you can forget about the ZooKeeper part.
+Apache Kafka 4 no longer uses ZooKeeper: a single process runs in [KRaft](https://kafka.apache.org/44/operations/kraft/) mode and acts as both broker and controller. If you followed the old tutorial on installing Kafka and ZooKeeper on Windows, you can forget about the ZooKeeper part.
 
 > [!TIP]
 > If you want to learn more about Spring Kafka, head over to the [Spring Kafka tutorials page](../README.md).
