@@ -18,7 +18,7 @@ import re
 import sys
 
 CHECKED_LANGUAGES = {"java", "xml", "yaml", "json", "properties"}
-SOURCE_SUFFIXES = {".java", ".xml", ".yml", ".yaml", ".json", ".avsc", ".properties"}
+SOURCE_SUFFIXES = {".java", ".xml", ".wsdl", ".xsd", ".yml", ".yaml", ".json", ".avsc", ".properties"}
 SKIP_MARKER = "<!-- readme-check: skip -->"
 BLOCK = re.compile(r"^```(\w+)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 TOOL = re.compile(r"^\* (Maven|Spring Boot|Java|Apache Avro) (\d+(?:\.\d+)*)\b", re.MULTILINE)
