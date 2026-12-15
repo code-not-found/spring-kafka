@@ -1,14 +1,23 @@
 """Check that the code and the versions shown in the tutorial READMEs match the source code.
 
-Every java, xml, yaml, json and properties code block in a tutorial README.md must be the
-content (or an excerpt) of a file in the same tutorial folder. Indentation is ignored, so an
-excerpt may be un-indented. Put <!-- readme-check: skip --> on the line before a block that
-is an illustration rather than a copy of the code.
+Every java, xml, yaml, json, properties, html, xhtml, css and sql code block in a tutorial
+README.md must be the content (or an excerpt) of a file in the same tutorial folder.
+Indentation is ignored, so an excerpt may be un-indented. Put <!-- readme-check: skip --> on
+the line before a block that is an illustration rather than a copy of the code.
 
-The versions in the "Tools used" list of a tutorial README.md (Maven, Spring Boot, Java and
-Apache Avro) must match the Maven wrapper and the pom.xml of the tutorial, for example
-"Maven 3.10" for a wrapper that downloads Maven 3.10.3. So must the Spring Boot version in
-a pre-filled Spring Initializr link.
+The versions in the "Tools used" list of a tutorial README.md must match the Maven wrapper
+and the pom.xml of the tutorial, for example "Maven 3.10" for a wrapper that downloads Maven
+3.10.3. So must the Spring Boot version in a pre-filled Spring Initializr link. These tools
+are checked:
+
+* Maven: the version in .mvn/wrapper/maven-wrapper.properties
+* Spring Boot: the version of the <parent> in the pom.xml
+* Java: the java.version property
+* the tools in TOOL_PROPERTIES: the pom.xml property named there, e.g. joinfaces.version
+
+A version that is managed by a BOM is not in the pom.xml. Write it with "(managed by ...)",
+e.g. "* PrimeFaces 16.0 (managed by JoinFaces)": it is skipped when the pom.xml does not set
+the property, so check it by hand when the BOM changes.
 
 Usage: python .github/scripts/check_readme_code.py [repository root]
 """
@@ -17,11 +26,25 @@ import pathlib
 import re
 import sys
 
-CHECKED_LANGUAGES = {"java", "xml", "yaml", "json", "properties"}
-SOURCE_SUFFIXES = {".java", ".xml", ".wsdl", ".xsd", ".yml", ".yaml", ".json", ".avsc", ".properties"}
+CHECKED_LANGUAGES = {"java", "xml", "yaml", "json", "properties", "html", "xhtml", "css", "sql"}
+SOURCE_SUFFIXES = {".java", ".xml", ".wsdl", ".xsd", ".yml", ".yaml", ".json", ".avsc",
+                   ".properties", ".xhtml", ".html", ".css", ".sql"}
 SKIP_MARKER = "<!-- readme-check: skip -->"
+TOOL_PROPERTIES = {
+    "Apache Avro": "avro.version",
+    "JoinFaces": "joinfaces.version",
+    "PrimeFaces": "primefaces.version",
+    "Mojarra": "mojarra.version",
+    "Weld": "weld.version",
+    "Apache Tomcat": "tomcat.version",
+    "Jetty": "jetty.version",
+    "WildFly": "wildfly.version",
+    "Open Liberty": "liberty.version",
+}
+MANAGED_MARKER = "(managed by "
 BLOCK = re.compile(r"^```(\w+)\n(.*?)^```", re.MULTILINE | re.DOTALL)
-TOOL = re.compile(r"^\* (Maven|Spring Boot|Java|Apache Avro) (\d+(?:\.\d+)*)\b", re.MULTILINE)
+TOOL = re.compile(r"^\* (Maven|Spring Boot|Java|" + "|".join(map(re.escape, TOOL_PROPERTIES))
+                  + r") (\d+(?:\.\d+)*)\b(.*)$", re.MULTILINE)
 INITIALIZR_BOOT_VERSION = re.compile(r"start\.spring\.io/[^)\s]*platformVersion=([\d.]+)")
 
 
@@ -65,13 +88,15 @@ def find(pattern, path):
 def actual_versions(folder):
     """The versions the tutorial really uses, by the name used in the "Tools used" list."""
     pom = folder / "pom.xml"
-    return {
+    versions = {
         "Maven": find(r"apache-maven-([\d.]+)-bin",
                       folder / ".mvn" / "wrapper" / "maven-wrapper.properties"),
         "Spring Boot": find(r"<parent>.*?<version>([^<]+)</version>", pom),
         "Java": find(r"<java\.version>([^<]+)</java\.version>", pom),
-        "Apache Avro": find(r"<avro\.version>([^<]+)</avro\.version>", pom),
     }
+    for tool, prop in TOOL_PROPERTIES.items():
+        versions[tool] = find(rf"<{re.escape(prop)}>([^<]+)</{re.escape(prop)}>", pom)
+    return versions
 
 
 def matches(shown, actual):
@@ -82,11 +107,13 @@ def matches(shown, actual):
 def check_versions(folder):
     readme = (folder / "README.md").read_text(encoding="utf-8")
     actual = actual_versions(folder)
-    shown = [(m.group(1), m.group(2), m.start()) for m in TOOL.finditer(readme)]
-    shown += [("Spring Boot", m.group(1), m.start())
+    shown = [(m.group(1), m.group(2), m.group(3), m.start()) for m in TOOL.finditer(readme)]
+    shown += [("Spring Boot", m.group(1), "", m.start())
               for m in INITIALIZR_BOOT_VERSION.finditer(readme)]
     problems = []
-    for tool, version, position in shown:
+    for tool, version, rest, position in shown:
+        if actual[tool] is None and MANAGED_MARKER in rest:
+            continue
         if not matches(version, actual[tool]):
             line_number = readme.count("\n", 0, position) + 1
             problems.append(f"{folder.name}/README.md:{line_number}: shows {tool} {version}, "
