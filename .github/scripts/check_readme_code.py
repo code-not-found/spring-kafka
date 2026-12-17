@@ -57,6 +57,9 @@ TOOL_PROPERTIES = {
     "Log4j": "log4j2.version",
     "Apache CXF": "cxf.version",
     "Spring Framework": "spring.version",
+    "Jakarta Messaging": "jakarta.jms-api.version",
+    "Apache ActiveMQ": "activemq.version",
+    "Jackson": "jackson.version",
 }
 MANAGED_MARKER = "(managed by "
 BLOCK = re.compile(r"^```(\w+)\n(.*?)^```", re.MULTILINE | re.DOTALL)
