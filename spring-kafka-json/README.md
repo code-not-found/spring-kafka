@@ -41,7 +41,7 @@ We base the below example on the [Spring Kafka Hello World example](../spring-ka
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -297,7 +297,7 @@ Maven will download the needed dependencies, compile the code and run the test c
  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-14T20:25:47.214+01:00  INFO 4404 --- [           main] com.codenotfound.kafka.producer.Sender   : sending car='Car[make=Passat, manufacturer=Volkswagen, id=ABC-123]'
 2026-12-14T20:25:47.387+01:00  INFO 4404 --- [ntainer#0-0-C-1] c.codenotfound.kafka.consumer.Receiver   : received car='Car[make=Passat, manufacturer=Volkswagen, id=ABC-123]'

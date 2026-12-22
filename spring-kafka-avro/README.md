@@ -43,7 +43,7 @@ We base the below example on the [Spring Kafka Hello World example](../spring-ka
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -596,7 +596,7 @@ Maven will download the needed dependencies, generate the `User` class, compile 
  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-14T20:33:24.324+01:00  INFO 20492 --- [           main] com.codenotfound.kafka.producer.Sender   : sending user='{"name": "John Doe", "favorite_number": null, "favorite_color": "green"}'
 2026-12-14T20:33:24.495+01:00  INFO 20492 --- [ntainer#0-0-C-1] c.codenotfound.kafka.consumer.Receiver   : received user='{"name": "John Doe", "favorite_number": null, "favorite_color": "green"}'

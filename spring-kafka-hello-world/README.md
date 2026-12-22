@@ -67,7 +67,7 @@ We build and run our example using **Maven**. You do not need to install it: the
 
 Let's use [Spring Initializr](https://start.spring.io/) to generate our Maven project. The below link opens Spring Initializr with all the options of this example already filled in. The only dependency selected is **Spring for Apache Kafka**.
 
-**[Open the pre-filled Spring Initializr form](https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.2.0&packaging=jar&jvmVersion=25&groupId=com.codenotfound&artifactId=spring-kafka-hello-world&name=spring-kafka-hello-world&description=Spring%20Kafka%20Hello%20World%20Example&packageName=com.codenotfound.kafka&dependencies=kafka)**
+**[Open the pre-filled Spring Initializr form](https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.2.1&packaging=jar&jvmVersion=25&groupId=com.codenotfound&artifactId=spring-kafka-hello-world&name=spring-kafka-hello-world&description=Spring%20Kafka%20Hello%20World%20Example&packageName=com.codenotfound.kafka&dependencies=kafka)**
 
 Click `Generate` to generate and download the Spring Boot project template. At the root of the project, you'll find a `pom.xml` file which is the XML representation of the Maven project.
 
@@ -92,7 +92,7 @@ In the plugins section, you'll find the [Spring Boot Maven Plugin](https://docs.
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -354,7 +354,7 @@ The result is a successful build during which a Hello World message is sent and 
  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-14T19:21:14.650+01:00  INFO 19652 --- [           main] c.c.kafka.SpringKafkaApplicationTest     : Started SpringKafkaApplicationTest in 2.437 seconds (process running for 3.315)
 2026-12-14T19:21:15.188+01:00  INFO 19652 --- [           main] com.codenotfound.kafka.producer.Sender   : sending payload='Hello Spring Kafka!'
