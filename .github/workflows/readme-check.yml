@@ -5,7 +5,7 @@ name: README check
 # the Maven wrapper. Runs on every change, README-only ones included.
 on:
   push:
-    branches: [master]
+    branches: [main, master]
   pull_request:
   workflow_dispatch:
 
