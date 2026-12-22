@@ -20,7 +20,7 @@ You will build an application that sends a `Car` object to a Kafka topic and rec
 
 Tools used:
 
-* Spring Kafka 4.2
+* Spring Kafka 4.2 (managed by Spring Boot)
 * Spring Boot 4.2
 * Java 25
 * Maven 3.10 (provided by the Maven wrapper)

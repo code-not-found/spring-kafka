@@ -30,7 +30,7 @@ To show how Spring Kafka works, let's create a simple Hello World example.
 
 Tools used:
 
-* Spring Kafka 4.2
+* Spring Kafka 4.2 (managed by Spring Boot)
 * Spring Boot 4.2
 * Java 25
 * Maven 3.10 (provided by the Maven wrapper)

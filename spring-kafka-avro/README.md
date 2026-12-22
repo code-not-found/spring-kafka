@@ -23,7 +23,7 @@ You will build an application that sends a `User` object to a Kafka topic and re
 
 Tools used:
 
-* Spring Kafka 4.2
+* Spring Kafka 4.2 (managed by Spring Boot)
 * Spring Boot 4.2
 * Apache Avro 1.12
 * Java 25
