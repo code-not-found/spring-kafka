@@ -20,7 +20,7 @@ You will build an application that sends 20 messages to a Kafka topic and a `@Ka
 
 Tools used:
 
-* Spring Kafka 4.2
+* Spring Kafka 4.2 (managed by Spring Boot)
 * Spring Boot 4.2
 * Java 25
 * Maven 3.10 (provided by the Maven wrapper)

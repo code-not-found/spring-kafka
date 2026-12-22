@@ -28,7 +28,7 @@ The listener is part of `spring-kafka-test`. Once it is on the classpath, it onl
 
 Tools used:
 
-* Spring Kafka 4.2
+* Spring Kafka 4.2 (managed by Spring Boot)
 * Spring Boot 4.2
 * Java 25
 * Maven 3.10 (provided by the Maven wrapper)
