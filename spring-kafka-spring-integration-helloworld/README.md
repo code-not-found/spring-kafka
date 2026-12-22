@@ -37,7 +37,7 @@ We base the below example on the [Spring Kafka Hello World example](../spring-ka
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -338,7 +338,7 @@ Maven will download the needed dependencies, compile the code and run the test c
  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-14T20:35:12.139+01:00  INFO 11604 --- [           main] .i.SpringKafkaIntegrationApplicationTest : sending 10 messages
 2026-12-14T20:35:12.172+01:00  INFO 11604 --- [           main] .i.SpringKafkaIntegrationApplicationTest : sent message='Hello Spring Integration Kafka 0!'

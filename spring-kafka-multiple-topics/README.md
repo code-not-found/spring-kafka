@@ -290,7 +290,7 @@ The result is a successful build during which the two messages are sent and rece
  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-14T20:27:44.821+01:00  INFO 8928 --- [           main] com.codenotfound.kafka.producer.Sender   : sending payload='Bar[bar=bar]' to topic='bar.t'
 2026-12-14T20:27:44.882+01:00  INFO 8928 --- [           main] com.codenotfound.kafka.producer.Sender   : sending payload='Foo[foo=foo]' to topic='foo.t'
