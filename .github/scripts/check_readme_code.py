@@ -30,6 +30,9 @@ downloaded from Maven Central; BOOT_BOM_PROPERTIES names the BOM property of eac
 from that list without the marker fails, and so does a tool managed by Spring Boot that isn't in
 the list. A version managed by another BOM is skipped: check it by hand when that BOM changes.
 
+The local user name in captured output must be masked as CodeNotFound: in the "Starting ..." log
+line of Spring Boot ("started by CodeNotFound in ...") and in Windows paths (C:\\Users\\CodeNotFound).
+
 Usage: python .github/scripts/check_readme_code.py [repository root]
 """
 
@@ -102,6 +105,11 @@ TOOL = re.compile(r"^[*-] (" + "|".join(map(re.escape, TOOLS)) + r") (\d+(?:\.\d
 BOOT_MANAGED_TOOL = re.compile(r"^[*-] (.+?) \d+(?:\.\d+)*\b.*" + re.escape(BOOT_MARKER),
                                re.MULTILINE)
 INITIALIZR_BOOT_VERSION = re.compile(r"start\.spring\.io/[^)\s]*platformVersion=([\d.]+)")
+MASKED_USER = "CodeNotFound"
+LOCAL_USERS = [
+    re.compile(r"with PID \d+ \(.*?started by (.+?) in "),
+    re.compile(r"\b[A-Za-z]:[\\/]Users[\\/]([^\\/\s<>]+)"),
+]
 
 
 def lines(text):
@@ -248,16 +256,29 @@ def check_versions(folder):
     return problems
 
 
+def check_local_users(folder):
+    """The name itself is not printed: the build log is public."""
+    readme = (folder / "README.md").read_text(encoding="utf-8")
+    return [
+        f"{folder.name}/README.md:{number}: shows a local user name, replace it by {MASKED_USER}"
+        for number, line in enumerate(readme.splitlines(), 1)
+        if any(match.group(1) != MASKED_USER
+               for pattern in LOCAL_USERS for match in pattern.finditer(line))
+    ]
+
+
 def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
     tutorials = sorted(p.parent for p in root.glob("*/README.md") if (p.parent / "pom.xml").exists())
     problems = [problem for folder in tutorials for problem in check_tutorial(folder)]
     version_problems = [problem for folder in tutorials for problem in check_versions(folder)]
-    for problem in problems + version_problems:
+    user_problems = [problem for folder in tutorials for problem in check_local_users(folder)]
+    for problem in problems + version_problems + user_problems:
         print(problem)
     print(f"Checked {len(tutorials)} tutorials: {len(problems)} code block(s) and "
-          f"{len(version_problems)} version(s) out of sync.")
-    return 1 if problems or version_problems else 0
+          f"{len(version_problems)} version(s) out of sync, "
+          f"{len(user_problems)} local user name(s) shown.")
+    return 1 if problems or version_problems or user_problems else 0
 
 
 if __name__ == "__main__":
