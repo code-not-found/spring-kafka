@@ -1,5 +1,7 @@
 # Spring Kafka Spring Integration Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-kafka-spring-integration-helloworld/)._
+
 This guide walks you through the process of sending messages to and receiving messages from [Apache Kafka](https://kafka.apache.org/) with [Spring Integration](https://spring.io/projects/spring-integration), Spring Kafka, Spring Boot and Maven. Spring Integration extends the Spring programming model to support the well-known [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com/). Its [Kafka support](https://docs.spring.io/spring-integration/reference/kafka.html) provides inbound and outbound channel adapters that connect message channels to Kafka topics.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that sends messages to a Spring Integration channe
 
 ## What You Need
 
-* About 15 minutes
+* About 8 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.

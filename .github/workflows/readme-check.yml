@@ -24,4 +24,4 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Check the code blocks in the tutorial READMEs
-        run: python3 .github/scripts/check_readme_code.py
+        uses: code-not-found/tutorial-checks/readme-check@main

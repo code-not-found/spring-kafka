@@ -1,5 +1,7 @@
 # Spring Kafka Batch Listener Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-kafka-batch-listener/)._
+
 This guide walks you through the process of setting up a Spring Kafka **batch listener** with Spring Boot and Maven. A batch listener receives all the records of a single consumer poll at once, instead of one record at a time. This is useful when you can process messages more efficiently in bulk, for example by writing them to a database in a single call.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that sends 20 messages to a Kafka topic and a `@Ka
 
 ## What You Need
 
-* About 15 minutes
+* About 6 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.

@@ -1,5 +1,7 @@
 # Spring Kafka Hello World Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-kafka-hello-world/)._
+
 This guide walks you through the process of sending and receiving a message with [Spring for Apache Kafka](https://spring.io/projects/spring-kafka), [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/). It is the starting point for the other tutorials in this repository, so it is a good place to begin if you are new to Spring Kafka.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application with a **sender** that publishes a message to a Ka
 
 ## What You Need
 
-* About 15 minutes
+* About 11 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.

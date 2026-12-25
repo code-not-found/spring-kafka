@@ -6,6 +6,8 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=code-not-found_spring-kafka&metric=coverage)](https://sonarcloud.io/summary/new_code?id=code-not-found_spring-kafka)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
+_These tutorials are also on [codenotfound.com](https://codenotfound.com/topics/spring-kafka/)._
+
 Hands-on tutorials that get you up and running with [Spring for Apache Kafka](https://spring.io/projects/spring-kafka) in record time.
 
 Every tutorial is a **self-contained Maven project** with detailed explanations, working source code and a test that proves it works. The explanation lives in the `README.md` of each folder, right next to the code it describes. Everything is built and tested on every change with **Spring Boot 4.2**, **Spring Kafka 4.2** and **Java 25**.

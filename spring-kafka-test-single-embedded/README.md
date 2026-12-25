@@ -1,5 +1,7 @@
 # Spring Kafka Single Embedded Broker for Multiple Tests
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-kafka-test-single-embedded/)._
+
 This guide walks you through the process of starting **one embedded Kafka broker for your whole test run** and sharing it between all your test classes. Starting a broker for every test class is slow, and a shared broker makes a growing test suite noticeably faster.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build two test classes, one for a sender and one for a receiver, that b
 
 ## What You Need
 
-* About 15 minutes
+* About 12 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the tests start their own Kafka broker, so you don't need to install Maven, Kafka or Docker.

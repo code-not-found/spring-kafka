@@ -1,5 +1,7 @@
 # Spring Kafka Apache Avro Serializer Deserializer Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-kafka-avro/)._
+
 This guide walks you through the process of sending and receiving [Apache Avro](https://avro.apache.org/) objects with Spring Kafka, Spring Boot and Maven. Avro is a data serialization system. It uses a JSON [schema](https://avro.apache.org/docs/1.12.0/specification/) to describe the data and serializes it to a compact binary format. You write the Avro serializer and deserializer yourself, so you can see what happens under the hood.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that sends a `User` object to a Kafka topic and re
 
 ## What You Need
 
-* About 15 minutes
+* About 11 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.

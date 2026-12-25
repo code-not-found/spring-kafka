@@ -1,5 +1,7 @@
 # Spring Kafka JSON Serializer Deserializer Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-kafka-json/)._
+
 This guide walks you through the process of sending and receiving Java objects as [JSON](https://www.json.org/) with Spring Kafka, Spring Boot and Maven. JSON (JavaScript Object Notation) is a lightweight, human-readable data-interchange format, which makes it a popular choice for Kafka messages.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that sends a `Car` object to a Kafka topic and rec
 
 ## What You Need
 
-* About 15 minutes
+* About 7 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.

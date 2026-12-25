@@ -1,5 +1,7 @@
 # Spring Kafka Consume Multiple Topics Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-kafka-multiple-topics/)._
+
 This guide walks you through the process of **consuming different message types from multiple Kafka topics** with Spring Kafka and Spring Boot. Real applications rarely consume a single type of message. An order service, for example, may listen to one topic with payments and another one with shipments.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that sends a `Foo` object to one topic and a `Bar`
 
 ## What You Need
 
-* About 15 minutes
+* About 7 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own Kafka broker, so you don't need to install Maven, Kafka or Docker.
