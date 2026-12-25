@@ -1,5 +1,7 @@
 # Spring Kafka Embedded Unit Test Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-kafka-unit-test-classrule/)._
+
 This guide walks you through the process of testing a Spring Kafka producer and consumer with the utilities in `spring-kafka-test`. The tests start an embedded Kafka broker, so they run without an external Kafka installation.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build two test classes for the sender and receiver of the [Spring Kafka
 
 ## What You Need
 
-* About 15 minutes
+* About 10 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the tests start their own Kafka broker, so you don't need to install Maven, Kafka or Docker.
